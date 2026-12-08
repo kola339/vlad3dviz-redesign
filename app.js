@@ -1,21 +1,17 @@
 const contactForm = document.querySelector('#contact-form');
 if (contactForm?.elements.phone && contactForm.elements.telegram) {
   const { phone, telegram } = contactForm.elements;
-  const hasContact = field => {
-    const value = field.value.trim();
-    return value !== '' && value !== field.defaultValue;
-  };
-  contactForm.addEventListener('input', () => phone.setCustomValidity(''));
+  phone.addEventListener('input', () => phone.setCustomValidity(''));
   contactForm.addEventListener('submit', event => {
-    if (hasContact(phone) || hasContact(telegram)) return;
+    const number = phone.value.replace(/[\s().-]/g, '');
+    if (/^\+[1-9]\d{7,14}$/.test(number) && (!number.startsWith('+7') || number.length === 12) || /^8\d{10}$/.test(number)) return;
     event.preventDefault();
-    phone.setCustomValidity('Укажите номер телефона или ник в Telegram.');
+    phone.setCustomValidity('Введите полный номер телефона.');
     phone.reportValidity();
   });
   contactForm.addEventListener('formdata', event => {
-    for (const field of [phone, telegram]) {
-      if (!hasContact(field)) event.formData.delete(field.name);
-    }
+    const handle = telegram.value.trim();
+    if (!handle || handle === telegram.defaultValue) event.formData.delete(telegram.name);
   });
 }
 
