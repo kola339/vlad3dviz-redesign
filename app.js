@@ -1,3 +1,15 @@
+const contactForm = document.querySelector('#contact-form');
+if (contactForm?.elements.phone && contactForm.elements.telegram) {
+  const { phone, telegram } = contactForm.elements;
+  contactForm.addEventListener('input', () => phone.setCustomValidity(''));
+  contactForm.addEventListener('submit', event => {
+    if (phone.value.trim() || telegram.value.trim()) return;
+    event.preventDefault();
+    phone.setCustomValidity('Укажите номер телефона или ник в Telegram.');
+    phone.reportValidity();
+  });
+}
+
 const galleryButtons = document.querySelectorAll('[data-frames]');
 const viewer = document.querySelector('#viewer');
 const preview = viewer?.querySelector('img');

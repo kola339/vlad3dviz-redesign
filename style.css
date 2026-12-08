@@ -151,3 +151,11 @@ footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
     aspect-ratio: 4 / 5;
   }
 }
+
+.form-contact-methods { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.form-contact-methods legend { padding: 0; margin-bottom: 6px; }
+.form-contact-methods > div { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-contact-methods label { display: grid; gap: 5px; min-width: 0; }
+@media (max-width: 540px) {
+  .form-contact-methods > div { grid-template-columns: 1fr; }
+}
