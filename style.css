@@ -89,9 +89,9 @@ form input, form textarea {
 }
 .scope-crop > img.scope-plan { object-fit: cover; object-position: center; }
 .scope-crop > img.scope-documents { object-fit: cover; object-position: center 53%; filter: saturate(.65) contrast(.97); }
-.tariff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,38px);align-items:start}
+.tariff-grid{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:clamp(14px,2vw,32px)}
 .tariff{border:1px solid var(--line);background:var(--paper);padding:clamp(20px,3vw,46px);min-width:0}
-.tariff-featured{border-color:var(--bronze)}
+.tariff-featured{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze)}
 .tariff h3{font-size:clamp(32px,4vw,62px)}
 .tariff-price{margin:12px 0 20px;font-size:clamp(33px,5vw,65px);line-height:1.05}
 .tariff-price span{font-size:.44em;color:var(--secondary)}

@@ -29,15 +29,18 @@ function installPointerTrail() {
 
   const points = [];
   const duration = 260;
+  let bounds;
   let frame = 0;
   function resize() {
+    clear();
+    bounds = canvas.getBoundingClientRect();
     const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(innerWidth * scale);
-    canvas.height = Math.round(innerHeight * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.width = Math.round(bounds.width * scale);
+    canvas.height = Math.round(bounds.height * scale);
+    context.setTransform(canvas.width / bounds.width, 0, 0, canvas.height / bounds.height, 0, 0);
   }
   function draw(now) {
-    context.clearRect(0, 0, innerWidth, innerHeight);
+    context.clearRect(0, 0, bounds.width, bounds.height);
     while (points.length && now - points[0].time >= duration) points.shift();
     for (let index = 1; index < points.length; index++) {
       const start = points[index - 1];
@@ -57,7 +60,7 @@ function installPointerTrail() {
     points.length = 0;
     cancelAnimationFrame(frame);
     frame = 0;
-    context.clearRect(0, 0, innerWidth, innerHeight);
+    if (bounds) context.clearRect(0, 0, bounds.width, bounds.height);
   }
   resize();
   addEventListener('resize', resize);
@@ -66,9 +69,10 @@ function installPointerTrail() {
   document.addEventListener('pointerleave', clear);
   document.addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) return;
+    const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() };
     const previous = points.at(-1);
-    if (previous && (Math.hypot(event.clientX - previous.x, event.clientY - previous.y) > 100 || performance.now() - previous.time > 85)) points.length = 0;
-    points.push({ x: event.clientX, y: event.clientY, time: performance.now() });
+    if (previous && (Math.hypot(point.x - previous.x, point.y - previous.y) > 100 || point.time - previous.time > 85)) points.length = 0;
+    points.push(point);
     if (points.length > 32) points.shift();
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
