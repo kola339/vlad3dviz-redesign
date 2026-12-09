@@ -1,17 +1,42 @@
 const contactForm = document.querySelector('#contact-form');
 if (contactForm?.elements.phone && contactForm.elements.telegram) {
   const { phone, telegram } = contactForm.elements;
+  const phoneField = phone.closest('label');
+  const telegramField = telegram.closest('label');
+  function showContactField() {
+    const method = contactForm.elements.contact_method?.value || 'Обратный звонок';
+    const byTelegram = method === 'Telegram';
+    phoneField.hidden = phone.disabled = byTelegram;
+    telegramField.hidden = telegram.disabled = !byTelegram;
+    telegram.required = byTelegram;
+    const caption = phoneField.querySelector('span');
+    if (caption) caption.textContent = method === 'WhatsApp' ? 'Номер WhatsApp' : 'Номер телефона';
+  }
+  for (const option of contactForm.querySelectorAll('[name="contact_method"]')) option.addEventListener('change', showContactField);
+  addEventListener('pageshow', showContactField);
+  showContactField();
   phone.addEventListener('input', () => phone.setCustomValidity(''));
+  telegram.addEventListener('input', () => telegram.setCustomValidity(''));
   contactForm.addEventListener('submit', event => {
-    const number = phone.value.replace(/[\s().-]/g, '');
-    if (/^\+[1-9]\d{7,14}$/.test(number) && (!number.startsWith('+7') || number.length === 12) || /^8\d{10}$/.test(number)) return;
-    event.preventDefault();
-    phone.setCustomValidity('Введите полный номер телефона.');
-    phone.reportValidity();
-  });
-  contactForm.addEventListener('formdata', event => {
-    const handle = telegram.value.trim();
-    if (!handle || handle === telegram.defaultValue) event.formData.delete(telegram.name);
+    if (!phone.disabled) {
+      const number = phone.value.replace(/[\s().-]/g, '');
+      if (!(/^\+[1-9]\d{7,14}$/.test(number) && (!number.startsWith('+7') || number.length === 12) || /^8\d{10}$/.test(number))) {
+        event.preventDefault();
+        phone.setCustomValidity('Введите полный номер телефона.');
+        phone.reportValidity();
+        return;
+      }
+    }
+    if (!telegram.disabled) {
+      const handle = telegram.value.trim().replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
+      if (!/^[A-Za-z0-9_]{5,32}$/.test(handle)) {
+        event.preventDefault();
+        telegram.setCustomValidity('Введите имя пользователя в Telegram, например @username.');
+        telegram.reportValidity();
+        return;
+      }
+      telegram.value = '@' + handle;
+    }
   });
   contactForm.addEventListener('submit', async event => {
     if (event.defaultPrevented) return;

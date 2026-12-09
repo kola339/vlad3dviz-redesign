@@ -111,6 +111,12 @@ footer .footer-mark{width:42px;height:42px;object-fit:contain;margin-right:12px}
 
 .viewer-original{text-align:center;padding:0 12px 10px}.viewer-original a{display:inline-block;padding:7px 10px;color:var(--bronze);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 
+.form-contact-methods [hidden] { display: none; }
+.form-contact-methods > .contact-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.form-contact-methods > .contact-fields { grid-template-columns: 1fr; }
+.form-contact-methods .contact-options label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #706862; cursor: pointer; }
+.form-contact-methods .contact-options label:has(input:checked) { border-color: var(--bronze); color: var(--bronze); }
+#contact-form .contact-options input { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--bronze); }
 .comparison-draggable > div { cursor: ew-resize; touch-action: pan-y; }
 .comparison-draggable > div::after {
   content: '';
