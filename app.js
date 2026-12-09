@@ -13,6 +13,26 @@ if (contactForm?.elements.phone && contactForm.elements.telegram) {
     const handle = telegram.value.trim();
     if (!handle || handle === telegram.defaultValue) event.formData.delete(telegram.name);
   });
+  contactForm.addEventListener('submit', async event => {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    const button = contactForm.querySelector('[type="submit"]');
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Отправляем…';
+    const endpoint = contactForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/').replace('/ajax/ajax/', '/ajax/');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
+      const result = await response.json();
+      if (response.ok && String(result.success) === 'true') {
+        location.href = 'thanks.html';
+        return;
+      }
+    } catch {}
+    button.disabled = false;
+    button.textContent = label;
+    contactForm.submit();
+  });
 }
 
 const galleryButtons = document.querySelectorAll('[data-frames]');
