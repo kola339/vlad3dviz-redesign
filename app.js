@@ -20,9 +20,8 @@ if (contactForm?.elements.phone && contactForm.elements.telegram) {
     const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Отправляем…';
-    const endpoint = contactForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/').replace('/ajax/ajax/', '/ajax/');
     try {
-      const response = await fetch(endpoint, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
+      const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
       const result = await response.json();
       if (response.ok && String(result.success) === 'true') {
         location.href = 'thanks.html';

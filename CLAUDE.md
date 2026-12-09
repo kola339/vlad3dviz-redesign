@@ -37,9 +37,12 @@
 иначе у посетителей останется старая версия.
 
 ## Форма заявки
-- Отправка через FormSubmit (`action="https://formsubmit.co/<почта>"`), без своего сервера.
-- Скрытые поля: `_subject`, `_template=table`, `_captcha=false`, `_honey` (антиспам), `_next` (куда вернуть после отправки).
-- `_next` должен вести на `thanks.html` на текущем адресе GitHub Pages.
+- Отправка через Web3Forms (`action="https://api.web3forms.com/submit"`), без своего сервера.
+  Заявки приходят на vlad.3d.studioviz@gmail.com, копии видны в кабинете web3forms.com.
+- Скрытые поля: `access_key` (ключ формы, не секретный), `subject`, `from_name`, `botcheck` (антиспам),
+  `redirect` (куда вернуть после отправки, если JS не сработал).
+- `redirect` должен вести на `thanks.html` на текущем адресе GitHub Pages.
+- `app.js` отправляет форму в фоне (fetch) и сам открывает `thanks.html`; при ошибке — обычная отправка.
 - Форма есть в `index.html` и `contacts.html` — меняй в обоих местах.
 - Чекбокс согласия на обработку данных обязателен, не убирай его.
 
