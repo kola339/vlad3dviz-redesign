@@ -1,7 +1,7 @@
 # INFORMA — сайт студии дизайна интерьера
 
 Сайт-редизайн для дизайнера Владимира (студия INFORMA, бренд в заявках — VLAD3DVIZ).
-Статический сайт без сборки: чистый HTML, CSS и JS. Публикуется через GitHub Pages из ветки `main`
+Статический сайт без сборки: чистый HTML, CSS и JS. Публикуется через GitHub Pages из ветки `main` на домене https://informa-studio.ru (файл `CNAME`; DNS у Timeweb)
 (файл `.nojekyll` в корне, Jekyll не используется).
 
 ## Общение с владельцем репозитория
@@ -41,7 +41,7 @@
   Заявки приходят на vlad.3d.studioviz@gmail.com, копии видны в кабинете web3forms.com.
 - Скрытые поля: `access_key` (ключ формы, не секретный), `subject`, `from_name`, `botcheck` (антиспам),
   `redirect` (куда вернуть после отправки, если JS не сработал).
-- `redirect` должен вести на `thanks.html` на текущем адресе GitHub Pages.
+- `redirect` должен вести на `https://informa-studio.ru/thanks.html`.
 - `app.js` отправляет форму в фоне (fetch) и сам открывает `thanks.html`; при ошибке — обычная отправка.
 - Способ связи — радиокнопки `contact_method` (Обратный звонок / Telegram / WhatsApp). `app.js` показывает
   только нужное поле: телефон для звонка и WhatsApp, имя пользователя для Telegram; скрытое поле отключено (`disabled`) и не отправляется.
